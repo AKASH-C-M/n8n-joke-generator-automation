@@ -1,0 +1,164 @@
+{
+  "name": "n8n-Joke_Fetch_Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -496,
+        80
+      ],
+      "id": "6d36746a-47c5-47bd-ae8c-e646d57a9364",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "911e28c8-5522-4bf1-a394-d9df20e7940e",
+              "leftValue": "={{ $json.type }}",
+              "rightValue": "programming",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -80,
+        80
+      ],
+      "id": "9010de77-ae9e-4a04-bca8-b17c53d9deb0",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "21e2ec94-943f-4c8a-9b09-5ff91edb451e",
+              "name": "General",
+              "value": "This is a General Joke for everyone",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        144,
+        208
+      ],
+      "id": "8cf88a45-d117-44b8-9de1-7991851dbeb1",
+      "name": "General"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "af926ea7-e7f4-421a-aef6-ccacf3e4357e",
+              "name": "Programming Joke",
+              "value": "This is a Programming Joke",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        144,
+        -32
+      ],
+      "id": "0f626e52-7219-481f-a695-10010966a7fb",
+      "name": "Programming"
+    },
+    {
+      "parameters": {
+        "url": "https://official-joke-api.appspot.com/jokes/random",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -288,
+        80
+      ],
+      "id": "39a6d0e9-7f86-48b3-a37d-8bad4e614e58",
+      "name": "Joke Fetch"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Joke Fetch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Programming",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "General",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Joke Fetch": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e22ae950-9b1f-4790-b7e9-4d686aaa64be",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0fb476b83f7b9d30257840850eeff498d7dac20ce5e705f869e6a58b39a5989e"
+  },
+  "id": "GU0DpKD2mFvrDQWv",
+  "tags": []
+}
